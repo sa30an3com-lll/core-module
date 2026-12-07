@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "CRUD Users API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ahmed\",\n  \"age\": 22,\n  \"email\": \"ahmed@gmail.com\"\n}"
+        },
+        "url": "http://localhost:3000/user"
+      }
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 30\n}" },
+        "url": "http://localhost:3000/user/1"
+      }
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/user/1"
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/user"
+      }
+    },
+    {
+      "name": "Get User By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/user/1"
+      }
+    }
+  ]
+}

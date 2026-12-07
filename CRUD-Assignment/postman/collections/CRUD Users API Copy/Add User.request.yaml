@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:3000/user
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ahmed",
+      "age": 22,
+      "email": "ahmed@gmail.com"
+    }
+order: 1000

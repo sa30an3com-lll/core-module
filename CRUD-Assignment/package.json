@@ -1,0 +1,9 @@
+{
+  "name": "crud-assignment",
+  "version": "1.0.0",
+  "description": "CRUD API Assignment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
