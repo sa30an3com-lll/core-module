@@ -1,0 +1,149 @@
+// #1
+function CFD(){
+console.log(__dirname)
+console.log(__filename)
+}
+CFD();
+//#2
+const path = require("node:path");
+function FP(filePath){
+console.log(path.basename(filePath))
+}
+FP("C:/Users/John/Documents/Assignment2.js");
+//##3
+function formatt(obj){
+console.log(path.format(obj))
+}
+formatt({ dir: "/folder", name: "app", ext: ".js" });
+//#4
+function getExtension(filePath) {
+    return path.extname(filePath);
+}
+console.log(getExtension("/docs/readme.md"));
+//#5
+function getbaseExt(filePath) {
+    const str=path.parse(filePath);
+    console.log(str.name,";;;",str.ext)}
+    getbaseExt("C:/Users/John/Documents/Assignment2.js");
+//6.
+function IIIsAbsolute(filePath) {
+    return path.isAbsolute(filePath);
+}
+
+console.log(IIIsAbsolute("/home/user/file.txt"));
+//7.
+function joinyyy(...parts){
+
+    return path.join(...parts);
+}
+console.log(joinyyy("/folder1", "folder2", "file.txt"));
+//8.
+function resolveeee(filePath) {
+    return path.resolve(filePath);
+}
+console.log(resolveeee("./index.js"));
+//9.
+function joiny2(path1, path2) {
+    return path.join(path1, path2);
+}
+console.log(joiny2("/folder1", "folder2/file.txt"));
+//10.
+const fs = require("node:fs");
+function DeleteFile(filePath) {
+    fs.unlink(filePath, (err) => {
+        if (err) {
+            console.error("Error deleting file:", err);
+        } else {
+            console.log("File deleted successfully.");
+        }
+    }
+    )
+}
+DeleteFile("/path/to/file.txt");
+//11.
+function CreateFolder(folderPath) {
+    fs.mkdir(folderPath, { recursive: true }, (err) => {
+        if (err) {
+            console.error("Error creating folder:", err);
+        }           
+        else {
+            console.log("Folder created successfully.");
+        }  }) }
+        CreateFolder("/path/to/new/folder");
+ //12.
+ const EventEmitter =require("node:events");
+ const myEmitter=new EventEmitter();
+ myEmitter.on("event",()=>{ 
+    console.log("Welcome event triggered!")})
+ myEmitter.emit("event");
+//13.
+const emitter = new EventEmitter();
+emitter.on("login", (username) => {
+    console.log(`User logged in: ${username}`);
+});
+emitter.emit("login", "Ahmed");
+//14.
+
+function readFilesync(filePath) {
+    const data = fs.readFileSync(filePath, { encoding: "utf8", flag: "r" });
+    console.log(data);
+}
+readFilesync("C:/Users/John/Documents/Assignment2.js");
+//15.
+async function Witeee(path, data) {
+    fs.writeFile(path, data,  { flag: "a" }, (err) => {
+        if (err) {
+            console.error("Error writing to file:", err);
+        }
+    });
+}
+writeFile("./async.txt", "Async save");
+//16.
+function isExist(filePath) {
+    console.log(fs.existsSync(filePath));
+}
+isExist("./async.txt");
+//17.
+const os = require("node:os");
+function sysinf() {
+    return {
+        Platform: os.platform(),
+        Arch: os.arch()
+    };
+}
+
+console.log(sysinf());
+//18.
+function readchunks(filePath) {
+    const readStream = fs.createReadStream(filePath);
+
+    readStream.on("data", (chunk) => {
+        console.log(chunk);
+    });
+
+    readStream.on("error", (err) => {
+        console.log(err);
+    });
+}
+
+readchunks("./big.txt");
+//19.
+function Pipeee(sourcePath, destPath) {
+    const readStream = fs.createReadStream(sourcePath);
+
+    const writeStream = fs.createWriteStream(destPath);
+
+    readStream.pipe(writeStream);
+}
+
+Pipeee("./source.txt", "./dest.txt");
+//20
+const fs = require("node:fs");
+const zlib = require("node:zlib");
+function compressFile(sourcePath, destPath) {
+    fs.createReadStream(sourcePath)
+        .pipe(zlib.createGzip())
+        .pipe(fs.createWriteStream(destPath));
+}
+compressFile("./data.txt", "./data.txt.gz");
+//CRUD-Assignment/postman/collections/CRUD Users API Copy  
